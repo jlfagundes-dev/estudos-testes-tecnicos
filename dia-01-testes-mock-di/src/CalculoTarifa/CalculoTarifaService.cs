@@ -18,9 +18,19 @@ namespace CalculoTarifa;
 /// </summary>
 public class CalculoTarifaService
 {
+    // Foi feita a injeção de dependência DI na classe calculoTarifaService
+    // Para que não dependa da classe e sim da interface ITarifaService
+    // Porque dai ele funciona com o mock do teste que cria a classe do mock
+    // E passa para o construtor da classe calculoTarifaService
+    private readonly ITarifaService _tarifaService;
+    
+    public CalculoTarifaService(ITarifaService tarifaService)
+    {
+        _tarifaService = tarifaService;
+    }
+
     public decimal Calcular(decimal valor)
     {
-        var tarifa = new TarifaService(); // não dá para trocar no teste
-        return tarifa.Calcular(valor);
+        return _tarifaService.Calcular(valor);
     }
 }
